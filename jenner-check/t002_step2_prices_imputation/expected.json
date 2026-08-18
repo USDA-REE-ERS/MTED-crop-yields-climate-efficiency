@@ -1,0 +1,15 @@
+{
+  "_captured_at": "2026-08-18T20:02:00Z",
+  "_captured_run_id": "r_b6f129d4130a4597ae2d87f6d3a40943",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: DATA PRICE REVENUE PRODUCTION COUNTY_PRODUCTION check",
+    "NOTE: PROC TRANSPOSE data=PRICES_Annual_1",
+    "NOTE: PROC TRANSPOSE data=PRICES_Month_1",
+    "NOTE: DATA PRICES_5",
+    "NOTE: PROC PRINT completed: 2 observations printed, 8 variables"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

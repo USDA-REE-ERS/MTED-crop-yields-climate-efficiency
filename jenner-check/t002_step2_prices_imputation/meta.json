@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_step2_prices_imputation",
+  "source_file": "QSDB Step2 Crops US-ST prices 20220420.sas",
+  "source_blob_sha": "a53fcf6baa72c67cbabefb6283d1a33da66fd7ba",
+  "source_commit": "7aeaf0d9103f1f64d857e7f1ca4fc4fc02b0e266",
+  "notes": "Builds annual/monthly PRICE RECEIVED panels from NASS2.step1_QS_Crops: splits into PRICE/REVENUE/PRODUCTION/COUNTY_PRODUCTION, transposes MARKETING YEAR / CALENDAR YEAR / monthly rows into columns with PROC TRANSPOSE, merges the annual and monthly panels, and derives a January-December-mean fallback (JD_PRICES) used when a marketing-year price is missing. Original reads NASS2.step1_QS_Crops via a hardcoded OneDrive LIBNAME; swapped for a small inline DATALINES mock (corn + soybeans, national + Iowa, annual + a few monthly rows) shaped like the real Step1 output columns. Later cascading imputation stages (PRICES_5a onward: the lag/rate-of-change backfill and the final US/state merge) were left out of this bundle to keep it focused on the transpose+fallback logic that a small mock dataset can exercise meaningfully; core DATA/PROC logic through PRICES_5 is otherwise unmodified. Added a PROC PRINT of PRICES_5 at the end for visible listing output."
+}

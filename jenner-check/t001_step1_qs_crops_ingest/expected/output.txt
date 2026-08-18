@@ -1,0 +1,28 @@
+         Mean VALUE1 by commodity / category (Step1 QS_CROPS pipeline)
+
+COMMODITY_DESC   CLASS_DESC       PRODN_PRACTICE_DESC         UTIL_PRACTICE_DESC  AGG_LEVEL_DESC  STATISTICCAT_DESC  _TYPE_  _FREQ_  _STAT_              VALUE1
+                                                                                                                          0      13  MEAN    25483332.363076925
+CANOLA          ALL CLASSES  ALL PRODUCTION PRACTICES  ALL UTILIZATION PRACTICES  NATIONAL        AREA PLANTED           63       1  MEAN               2050000
+CORN            ALL CLASSES  ALL PRODUCTION PRACTICES  GRAIN                      COUNTY          YIELD                  63       1  MEAN                 195.6
+CORN            ALL CLASSES  ALL PRODUCTION PRACTICES  GRAIN                      NATIONAL        PRICE RECEIVED         63       3  MEAN                  3.55
+CORN            ALL CLASSES  ALL PRODUCTION PRACTICES  GRAIN                      NATIONAL        PRODUCTION             63       1  MEAN              13617821
+CORN            ALL CLASSES  ALL PRODUCTION PRACTICES  GRAIN                      NATIONAL        YIELD                  63       1  MEAN                 168.4
+CORN            ALL CLASSES  ALL PRODUCTION PRACTICES  GRAIN                      STATE           AREA HARVESTED         63       1  MEAN              13400000
+COTTON          UPLAND       ALL PRODUCTION PRACTICES  ALL UTILIZATION PRACTICES  NATIONAL        PRODUCTION             63       1  MEAN              19915000
+SORGHUM         ALL CLASSES  ALL PRODUCTION PRACTICES  GRAIN                      NATIONAL        YIELD                  63       1  MEAN                  69.1
+SOYBEANS        ALL CLASSES  ALL PRODUCTION PRACTICES  ALL UTILIZATION PRACTICES  NATIONAL        PRICE RECEIVED         63       1  MEAN                  8.57
+SOYBEANS        ALL CLASSES  ALL PRODUCTION PRACTICES  ALL UTILIZATION PRACTICES  NATIONAL        YIELD                  63       1  MEAN                  47.4
+WHEAT           WINTER       ALL PRODUCTION PRACTICES  GRAIN                      STATE           PRODUCTION             63       1  MEAN             282300000
+
+                     Commodity group classification counts
+
+                               The FREQ Procedure
+
+                                             Cumulative    Cumulative
+COMMODITY_GROUP    Frequency    Percent     Frequency      Percent
+------------------------------------------------------------------------
+FEED CROPS                 8     61.54            8        61.54
+FIBER                      1      7.69            9        69.23
+FOOD GRAINS                1      7.69           10        76.92
+OIL CROPS                  3     23.08           13       100.00
+

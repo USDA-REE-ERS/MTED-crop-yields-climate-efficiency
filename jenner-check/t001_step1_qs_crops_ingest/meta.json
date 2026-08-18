@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_step1_qs_crops_ingest",
+  "source_file": "QSDB Step1 Crops 20220420.sas",
+  "source_blob_sha": "2c7a4fd6675ad39cf297b7f9e8b6858c06121f03",
+  "source_commit": "7aeaf0d9103f1f64d857e7f1ca4fc4fc02b0e266",
+  "notes": "NASS QuickStats crop-survey ingest pipeline: reads a delimited extract, drops missing/percent/total rows, buckets commodities into COMMODITY_GROUP, derives Decade_code/fbdum_code from YEAR, and summarizes VALUE1 with PROC MEANS. Original reads a GZIPped file via a hardcoded OneDrive LIBNAME/filename (FILENAME ... ZIP \"...qs.crops_&yrmonday..txt.gz\" GZIP; INFILE CRzip DELIMITER='09'x ...). Kept the same tab-delimited INPUT/informat/format block but swapped the external FILENAME/INFILE for inline DATALINES (15 rows) shaped like the real QuickStats column layout, so the bundle is self-contained and needs no uploaded input file. Added a PROC PRINT + PROC FREQ at the end (the original's PROC MEANS was noprint and its final output went to a permanent LIBNAME) so the captured run has visible listing output. Commodity-group branches trimmed to a representative subset (food grains, feed crops, fiber, tobacco, oil crops, fruits/nuts) for bundle size; classification logic itself is unmodified."
+}

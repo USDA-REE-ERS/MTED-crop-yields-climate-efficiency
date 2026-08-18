@@ -1,0 +1,120 @@
+                    NASS QSBD Saleem SHAIK - March, Oct 2021
+
+                               The FREQ Procedure
+
+                                            Cumulative    Cumulative
+AGG_LEVEL_DESC    Frequency    Percent     Frequency      Percent
+-----------------------------------------------------------------------
+NATIONAL                  9     81.82            9        81.82
+STATE                     2     18.18           11       100.00
+
+                                                  Cumulative    Cumulative
+COMMODITY_GROUP_code    Frequency    Percent     Frequency      Percent
+-----------------------------------------------------------------------------
+2                               9     81.82            9        81.82
+5                               2     18.18           11       100.00
+
+                                             Cumulative    Cumulative
+COMMODITY_GROUP    Frequency    Percent     Frequency      Percent
+------------------------------------------------------------------------
+FEED_CROPS                 9     81.82            9        81.82
+OIL_CROPS                  2     18.18           11       100.00
+
+                                         Cumulative    Cumulative
+SOURCE_DESC    Frequency    Percent     Frequency      Percent
+--------------------------------------------------------------------
+SURVEY                11    100.00           11       100.00
+
+                                         Cumulative    Cumulative
+SECTOR_DESC    Frequency    Percent     Frequency      Percent
+--------------------------------------------------------------------
+CROPS                 11    100.00           11       100.00
+
+                                         Cumulative    Cumulative
+GROUP_DESC     Frequency    Percent     Frequency      Percent
+--------------------------------------------------------------------
+FIELD_CROPS           11    100.00           11       100.00
+
+                                            Cumulative    Cumulative
+COMMODITY_DESC    Frequency    Percent     Frequency      Percent
+-----------------------------------------------------------------------
+CORN                      9     81.82            9        81.82
+SOYBEANS                  2     18.18           11       100.00
+
+                                         Cumulative    Cumulative
+CLASS_DESC     Frequency    Percent     Frequency      Percent
+--------------------------------------------------------------------
+ALL_CLASSES           11    100.00           11       100.00
+
+                                                 Cumulative    Cumulative
+PRODN_PRACTICE_DESC    Frequency    Percent     Frequency      Percent
+----------------------------------------------------------------------------
+ALL_PRACTICES                 11    100.00           11       100.00
+
+                                                Cumulative    Cumulative
+UTIL_PRACTICE_DESC    Frequency    Percent     Frequency      Percent
+---------------------------------------------------------------------------
+ALL_UTIL                      2     18.18            2        18.18
+GRAIN                         9     81.82           11       100.00
+
+                                               Cumulative    Cumulative
+
+STATISTICCAT_DESC    Frequency    Percent     Frequency      Percent
+--------------------------------------------------------------------------
+PRICE_RECEIVED              11    100.00           11       100.00
+
+                                       Cumulative    Cumulative
+UNIT_DESC    Frequency    Percent     Frequency      Percent
+------------------------------------------------------------------
+$/BU                11    100.00           11       100.00
+
+                                             Cumulative    Cumulative
+STATE_FIPS_CODE    Frequency    Percent     Frequency      Percent
+------------------------------------------------------------------------
+19                         2     18.18            2        18.18
+99                         9     81.82           11       100.00
+
+                                        Cumulative    Cumulative
+STATE_NAME    Frequency    Percent     Frequency      Percent
+-------------------------------------------------------------------
+IOWA                  2     18.18            2        18.18
+US_TOTAL              9     81.82           11       100.00
+
+                                  Cumulative    Cumulative
+YEAR    Frequency    Percent     Frequency      Percent
+-------------------------------------------------------------
+2018            3     27.27            3        27.27
+2019            7     63.64           10        90.91
+2020            1      9.09           11       100.00
+
+                                       Cumulative    Cumulative
+FREQ_DESC    Frequency    Percent     Frequency      Percent
+------------------------------------------------------------------
+ANNUAL               7     63.64            7        63.64
+MONTHLY              4     36.36           11       100.00
+
+                                                   Cumulative    Cumulative
+REFERENCE_PERIOD_DESC    Frequency    Percent     Frequency      Percent
+------------------------------------------------------------------------------
+APR                              1      9.09            1         9.09
+FEB                              1      9.09            2        18.18
+JAN                              1      9.09            3        27.27
+MAR                              1      9.09            4        36.36
+MARKETING_YEAR                   6     54.55           10        90.91
+YEAR                             1      9.09           11       100.00
+                    NASS QSBD Saleem SHAIK - March, Oct 2021
+
+                               The FREQ Procedure
+
+                                         Cumulative    Cumulative
+Merge_price    Frequency    Percent     Frequency      Percent
+--------------------------------------------------------------------
+Annual                 1     50.00            1        50.00
+Monthly                1     50.00            2       100.00
+         Annual/monthly price panel after JD_PRICES fallback (PRICES_5)
+
+AGG_LEVEL_DESC  COMMODITY_DESC  STATE_NAME  YEAR  MARKETING_YEAR_PRICES  CALENDER_YEAR_PRICES  JD_PRICES  MARKETING_YEAR_PRICES2
+NATIONAL        CORN            US_TOTAL    2019                      .                     .      3.565                   3.565
+NATIONAL        CORN            US_TOTAL    2020                      .                   3.2          .                     3.2
+
+
