@@ -1,0 +1,63 @@
+NOTE: Option OBS changed to 100.
+NOTE: Option LS changed to 80.
+NOTE: Option PS changed to 60.
+NOTE: Option FORMCHAR changed to |----|+|---+=|-/\<>*.
+NOTE: Option TITLE changed to NASS QSBD Saleem SHAIK - March, Oct 2021.
+NOTE: DATA QS_CROPS
+
+NOTE: Processing inline DATALINES (15 lines)
+
+NOTE: Read 15 rows from DATALINES.
+NOTE: Wrote QS_CROPS (15 rows, 39 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: Option TITLE changed to Flag 1 & 2 - Limit to SURVEY data and Limit to Value-Numericals.
+NOTE: DATA QS_CROPS_0 QS_CROPS_miss
+
+NOTE: Multi-output DATA step splits stream into: QS_CROPS_0 QS_CROPS_miss
+
+NOTE: Read 15 rows from QS_CROPS.
+NOTE: Wrote QS_CROPS_0 (13 rows, 40 columns).
+NOTE: Wrote QS_CROPS_miss (2 rows, 40 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: Option TITLE changed to Flag 3 & 4 - Limit to specific STATISTICCAT_DESC.
+NOTE: DATA QS_CROPS_1 QS_CROPS_1_negative QS_CROPS_1_missing
+
+NOTE: Multi-output DATA step splits stream into: QS_CROPS_1 QS_CROPS_1_negative QS_CROPS_1_missing
+
+NOTE: Read 13 rows from QS_CROPS_0.
+NOTE: Wrote QS_CROPS_1 (13 rows, 44 columns).
+NOTE: Wrote QS_CROPS_1_negative (0 rows, 44 columns).
+NOTE: Wrote QS_CROPS_1_missing (0 rows, 44 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: Output dataset sumstat_CROPS has 12 observations and 10 variables.
+NOTE: PROC MEANS statement used.
+NOTE: DATA sumstat_CROPS_a
+
+
+NOTE: Read 12 rows from sumstat_CROPS.
+NOTE: Wrote sumstat_CROPS_a (12 rows, 10 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=sumstat_CROPS_a
+
+NOTE: PROC PRINT completed: 12 observations printed, 10 variables
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: DATA _null_
+
+------------------------------
+ TOTAL DURATION:      0:00:00
+------------------------------
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+

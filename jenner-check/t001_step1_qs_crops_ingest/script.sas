@@ -1,0 +1,333 @@
+/* Adapted from "QSDB Step1 Crops 20220420.sas" (USDA-REE-ERS/MTED-crop-yields-climate-efficiency).
+   Original reads a GZIPped NASS QuickStats extract via a hardcoded OneDrive
+   LIBNAME/filename (FILENAME ... ZIP "...\qs.crops_&yrmonday..txt.gz" GZIP;
+   INFILE CRzip DELIMITER='09'x ...). This bundle keeps the same tab-delimited
+   INPUT/informat/format block but reads it from inline DATALINES shaped like
+   the real QuickStats column layout, so the flagging, commodity-group
+   classification, and decade-coding logic run unmodified against real
+   Jenner with no external input file required. */
+
+/* Start timer */
+%let _timer_start = %sysfunc(datetime());
+
+options source2 ls=80 ps=60 formchar="|----|+|---+=|-/\<>*";
+/*************************************************************/
+/************** NASS complete database **** Saleem, Shaik  ***/
+Title 'NASS QSBD Saleem SHAIK - March, Oct 2021';
+/*************************************************************/
+
+/*************************************************************/
+%let yrmonday = 20220428.;
+%let yrmonday1 = 20220428;
+/*************************************************************/
+
+/*************************************************************/
+/*************************************************************/
+data QS_CROPS(where=(SOURCE_DESC IN ('SURVEY')));
+	%let _EFIERR_ = 0;
+	infile datalines delimiter='09'x MISSOVER DSD lrecl=32767 ;
+       informat SOURCE_DESC $250. ;
+       informat SECTOR_DESC $250. ;
+       informat GROUP_DESC $250. ;
+       informat COMMODITY_DESC $250. ;
+       informat CLASS_DESC $250. ;
+       informat PRODN_PRACTICE_DESC $250. ;
+       informat UTIL_PRACTICE_DESC $250. ;
+       informat STATISTICCAT_DESC $250. ;
+       informat UNIT_DESC $250. ;
+       informat SHORT_DESC $450. ;
+       informat DOMAIN_DESC $250. ;
+       informat DOMAINCAT_DESC $250. ;
+       informat AGG_LEVEL_DESC $250. ;
+       informat STATE_ANSI best32. ;
+       informat STATE_FIPS_CODE best32. ;
+       informat STATE_ALPHA $250. ;
+       informat STATE_NAME $250. ;
+       informat ASD_CODE best32. ;
+       informat ASD_DESC $250. ;
+       informat COUNTY_ANSI best32. ;
+       informat COUNTY_CODE best32. ;
+       informat COUNTY_NAME $250. ;
+       informat REGION_DESC $250. ;
+       informat ZIP_5 $250. ;
+       informat WATERSHED_CODE best32. ;
+       informat WATERSHED_DESC $250. ;
+       informat CONGR_DISTRICT_CODE $250. ;
+       informat COUNTRY_CODE best32. ;
+       informat COUNTRY_NAME $250. ;
+       informat LOCATION_DESC $250. ;
+       informat YEAR best32. ;
+       informat FREQ_DESC $250. ;
+       informat BEGIN_CODE best32. ;
+       informat END_CODE best32. ;
+       informat REFERENCE_PERIOD_DESC $250. ;
+       informat WEEK_ENDING $250. ;
+       informat LOAD_TIME anydtdtm40. ;
+       informat VALUE $250. ;
+       informat CV__ $4. ;
+       format SOURCE_DESC $250. ;
+       format SECTOR_DESC $250. ;
+       format GROUP_DESC $250. ;
+       format COMMODITY_DESC $250. ;
+       format CLASS_DESC $250. ;
+       format PRODN_PRACTICE_DESC $250. ;
+       format UTIL_PRACTICE_DESC $250. ;
+       format STATISTICCAT_DESC $250. ;
+       format UNIT_DESC $250. ;
+       format SHORT_DESC $450. ;
+       format DOMAIN_DESC $250. ;
+       format DOMAINCAT_DESC $250. ;
+       format AGG_LEVEL_DESC $250. ;
+       format STATE_ANSI best12. ;
+       format STATE_FIPS_CODE best12. ;
+       format STATE_ALPHA $250. ;
+       format STATE_NAME $250. ;
+       format ASD_CODE best12. ;
+       format ASD_DESC $250. ;
+       format COUNTY_ANSI best12. ;
+       format COUNTY_CODE best12. ;
+       format COUNTY_NAME $250. ;
+       format REGION_DESC $250. ;
+       format ZIP_5 $250. ;
+       format WATERSHED_CODE best12. ;
+       format WATERSHED_DESC $250. ;
+       format CONGR_DISTRICT_CODE $250. ;
+       format COUNTRY_CODE best12. ;
+       format COUNTRY_NAME $250. ;
+       format LOCATION_DESC $250. ;
+       format YEAR best12. ;
+       format FREQ_DESC $250. ;
+       format BEGIN_CODE best12. ;
+       format END_CODE best12. ;
+       format REFERENCE_PERIOD_DESC $250. ;
+       format WEEK_ENDING $250. ;
+       format LOAD_TIME datetime. ;
+       format VALUE $250. ;
+       format CV__ $4. ;
+    input
+                SOURCE_DESC  $
+                SECTOR_DESC  $
+                GROUP_DESC  $
+                COMMODITY_DESC  $
+                CLASS_DESC  $
+                PRODN_PRACTICE_DESC  $
+                UTIL_PRACTICE_DESC  $
+                STATISTICCAT_DESC  $
+                UNIT_DESC  $
+                SHORT_DESC  $
+                DOMAIN_DESC  $
+                DOMAINCAT_DESC  $
+                AGG_LEVEL_DESC  $
+                STATE_ANSI
+                STATE_FIPS_CODE
+                STATE_ALPHA  $
+                STATE_NAME  $
+                ASD_CODE
+                ASD_DESC  $
+                COUNTY_ANSI
+                COUNTY_CODE
+                COUNTY_NAME  $
+                REGION_DESC  $
+                ZIP_5  $
+                WATERSHED_CODE
+                WATERSHED_DESC  $
+                CONGR_DISTRICT_CODE  $
+                COUNTRY_CODE
+                COUNTRY_NAME  $
+                LOCATION_DESC  $
+                YEAR
+                FREQ_DESC  $
+                BEGIN_CODE
+                END_CODE
+                REFERENCE_PERIOD_DESC  $
+                WEEK_ENDING  $
+                LOAD_TIME
+                VALUE  $
+                CV__  $
+    ;
+    if _ERROR_ then call symputx('_EFIERR_',1);
+datalines;
+SURVEY	CROPS	FIELD CROPS	CORN	ALL CLASSES	ALL PRODUCTION PRACTICES	GRAIN	YIELD	BU / ACRE	CORN, GRAIN - YIELD, MEASURED IN BU / ACRE	TOTAL	NOT SPECIFIED	NATIONAL	99	99	US	US TOTAL	99	NOT SPECIFIED	99	998	NOT SPECIFIED	NOT SPECIFIED		9999	NOT SPECIFIED	99	9000	UNITED STATES	US TOTAL	2019	ANNUAL	1	1	YEAR		01JAN2020:00:00:00	168.4	2.1
+SURVEY	CROPS	FIELD CROPS	CORN	ALL CLASSES	ALL PRODUCTION PRACTICES	GRAIN	PRODUCTION	BU	CORN, GRAIN - PRODUCTION, MEASURED IN BU	TOTAL	NOT SPECIFIED	NATIONAL	99	99	US	US TOTAL	99	NOT SPECIFIED	99	998	NOT SPECIFIED	NOT SPECIFIED		9999	NOT SPECIFIED	99	9000	UNITED STATES	US TOTAL	2019	ANNUAL	1	1	MARKETING YEAR		01JAN2020:00:00:00	13,617,821	1.8
+SURVEY	CROPS	FIELD CROPS	CORN	ALL CLASSES	ALL PRODUCTION PRACTICES	GRAIN	PRICE RECEIVED	$ / BU	CORN, GRAIN - PRICE RECEIVED, MEASURED IN $ / BU	TOTAL	NOT SPECIFIED	NATIONAL	99	99	US	US TOTAL	99	NOT SPECIFIED	99	998	NOT SPECIFIED	NOT SPECIFIED		9999	NOT SPECIFIED	99	9000	UNITED STATES	US TOTAL	2019	ANNUAL	1	1	MARKETING YEAR		01JAN2020:00:00:00	3.56	0.9
+SURVEY	CROPS	FIELD CROPS	CORN	ALL CLASSES	ALL PRODUCTION PRACTICES	GRAIN	AREA HARVESTED	ACRES	CORN, GRAIN - ACRES HARVESTED	TOTAL	NOT SPECIFIED	STATE	19	19	IA	IOWA	99	NOT SPECIFIED	99	998	NOT SPECIFIED	NOT SPECIFIED		9999	NOT SPECIFIED	99	9000	UNITED STATES	IOWA	2019	ANNUAL	1	1	YEAR		01JAN2020:00:00:00	13,400,000	2.3
+SURVEY	CROPS	FIELD CROPS	CORN	ALL CLASSES	ALL PRODUCTION PRACTICES	GRAIN	YIELD	BU / ACRE	CORN, GRAIN - YIELD, MEASURED IN BU / ACRE	TOTAL	NOT SPECIFIED	COUNTY	19	19	IA	IOWA	20	CENTRAL	85	85	GRUNDY	NOT SPECIFIED		9999	NOT SPECIFIED	99	9000	UNITED STATES	IOWA, GRUNDY	2019	ANNUAL	1	1	YEAR		01JAN2020:00:00:00	195.6	4.5
+SURVEY	CROPS	FIELD CROPS	SOYBEANS	ALL CLASSES	ALL PRODUCTION PRACTICES	ALL UTILIZATION PRACTICES	YIELD	BU / ACRE	SOYBEANS - YIELD, MEASURED IN BU / ACRE	TOTAL	NOT SPECIFIED	NATIONAL	99	99	US	US TOTAL	99	NOT SPECIFIED	99	998	NOT SPECIFIED	NOT SPECIFIED		9999	NOT SPECIFIED	99	9000	UNITED STATES	US TOTAL	2019	ANNUAL	1	1	YEAR		01JAN2020:00:00:00	47.4	1.5
+SURVEY	CROPS	FIELD CROPS	SOYBEANS	ALL CLASSES	ALL PRODUCTION PRACTICES	ALL UTILIZATION PRACTICES	PRICE RECEIVED	$ / BU	SOYBEANS - PRICE RECEIVED, MEASURED IN $ / BU	TOTAL	NOT SPECIFIED	NATIONAL	99	99	US	US TOTAL	99	NOT SPECIFIED	99	998	NOT SPECIFIED	NOT SPECIFIED		9999	NOT SPECIFIED	99	9000	UNITED STATES	US TOTAL	2019	ANNUAL	1	1	MARKETING YEAR		01JAN2020:00:00:00	8.57	1.1
+SURVEY	CROPS	FIELD CROPS	WHEAT	WINTER	ALL PRODUCTION PRACTICES	GRAIN	PRODUCTION	BU	WHEAT, WINTER, GRAIN - PRODUCTION	TOTAL	NOT SPECIFIED	STATE	20	20	KS	KANSAS	99	NOT SPECIFIED	99	998	NOT SPECIFIED	NOT SPECIFIED		9999	NOT SPECIFIED	99	9000	UNITED STATES	KANSAS	2019	ANNUAL	1	1	MARKETING YEAR		01JAN2020:00:00:00	282,300,000	2.0
+SURVEY	CROPS	FIELD CROPS	COTTON	UPLAND	ALL PRODUCTION PRACTICES	ALL UTILIZATION PRACTICES	PRODUCTION	480 LB BALES	COTTON, UPLAND - PRODUCTION, MEASURED IN 480 LB BALES	TOTAL	NOT SPECIFIED	NATIONAL	99	99	US	US TOTAL	99	NOT SPECIFIED	99	998	NOT SPECIFIED	NOT SPECIFIED		9999	NOT SPECIFIED	99	9000	UNITED STATES	US TOTAL	2019	ANNUAL	1	1	MARKETING YEAR		01JAN2020:00:00:00	19,915,000	3.2
+SURVEY	CROPS	FIELD CROPS	SORGHUM	ALL CLASSES	ALL PRODUCTION PRACTICES	GRAIN	YIELD	BU / ACRE	SORGHUM, GRAIN - YIELD, MEASURED IN BU / ACRE	TOTAL	NOT SPECIFIED	NATIONAL	99	99	US	US TOTAL	99	NOT SPECIFIED	99	998	NOT SPECIFIED	NOT SPECIFIED		9999	NOT SPECIFIED	99	9000	UNITED STATES	US TOTAL	2020	ANNUAL	1	1	YEAR		01JAN2021:00:00:00	69.1	2.8
+SURVEY	CROPS	FIELD CROPS	CANOLA	ALL CLASSES	ALL PRODUCTION PRACTICES	ALL UTILIZATION PRACTICES	AREA PLANTED	ACRES	CANOLA - ACRES PLANTED	TOTAL	NOT SPECIFIED	NATIONAL	99	99	US	US TOTAL	99	NOT SPECIFIED	99	998	NOT SPECIFIED	NOT SPECIFIED		9999	NOT SPECIFIED	99	9000	UNITED STATES	US TOTAL	2020	ANNUAL	1	1	YEAR		01JAN2021:00:00:00	2,050,000	3.9
+SURVEY	CROPS	FIELD CROPS	APPLES	ALL CLASSES	ALL PRODUCTION PRACTICES	ALL UTILIZATION PRACTICES	PRODUCTION	LB	APPLES - PRODUCTION, MEASURED IN LB	TOTAL	NOT SPECIFIED	STATE	53	53	WA	WASHINGTON	99	NOT SPECIFIED	99	998	NOT SPECIFIED	NOT SPECIFIED		9999	NOT SPECIFIED	99	9000	UNITED STATES	WASHINGTON	2019	ANNUAL	1	1	YEAR		01JAN2021:00:00:00	(D)	NA
+SURVEY	CROPS	FIELD CROPS	CORN	ALL CLASSES	ALL PRODUCTION PRACTICES	GRAIN	PRICE RECEIVED	$ / BU	CORN, GRAIN - PRICE RECEIVED, MEASURED IN $ / BU	TOTAL	NOT SPECIFIED	NATIONAL	99	99	US	US TOTAL	99	NOT SPECIFIED	99	998	NOT SPECIFIED	NOT SPECIFIED		9999	NOT SPECIFIED	99	9000	UNITED STATES	US TOTAL	2019	ANNUAL	1	1	JAN		01JAN2020:00:00:00	3.48	1.2
+SURVEY	CROPS	FIELD CROPS	CORN	ALL CLASSES	ALL PRODUCTION PRACTICES	GRAIN	PRICE RECEIVED	$ / BU	CORN, GRAIN - PRICE RECEIVED, MEASURED IN $ / BU	TOTAL	NOT SPECIFIED	NATIONAL	99	99	US	US TOTAL	99	NOT SPECIFIED	99	998	NOT SPECIFIED	NOT SPECIFIED		9999	NOT SPECIFIED	99	9000	UNITED STATES	US TOTAL	2019	ANNUAL	1	1	FEB		01JAN2020:00:00:00	3.61	1.0
+SURVEY	CROPS	FIELD CROPS	CORN	ALL CLASSES	ALL PRODUCTION PRACTICES	GRAIN	AREA PLANTED	PCT	CORN, GRAIN - PCT OF AREA PLANTED	TOTAL	NOT SPECIFIED	NATIONAL	99	99	US	US TOTAL	99	NOT SPECIFIED	99	998	NOT SPECIFIED	NOT SPECIFIED		9999	NOT SPECIFIED	99	9000	UNITED STATES	US TOTAL	2019	ANNUAL	1	1	YEAR		01JAN2020:00:00:00	(NA)	NA
+;
+run;
+Title 'Flag 1 & 2 - Limit to SURVEY data and Limit to Value-Numericals';
+data QS_CROPS_0(drop=CV__) QS_CROPS_miss; set QS_CROPS;
+	where STATISTICCAT_DESC IN ('AREA HARVESTED', 'AREA PLANTED',
+								'PRODUCTION', 'YIELD',
+								'PRICE RECEIVED', 'STOCKS') AND
+		AGG_LEVEL_DESC IN ('NATIONAL', 'STATE', 'AGRICULTURAL DISTRICT',
+								'COUNTY') AND
+		PRODN_PRACTICE_DESC IN ('ALL PRODUCTION PRACTICES', 'IRRIGATED',
+							'NON-IRRIGATED', 'NON-IRRIGATED, CONTINUOUS CROP',
+							'NON-IRRIGATED, FOLLOWING SUMMER FALLOW');
+
+	if COUNTY_NAME='ST. JOSEPH' then COUNTY_NAME='ST JOSEPH';
+	if COUNTY_NAME='ST. LOUIS' then COUNTY_NAME='ST LOUIS';
+	if COUNTY_NAME='ST. JOHN THE BAPTIST' then COUNTY_NAME='ST JOHN THE BAPTIST';
+	if COUNTY_NAME='ST. JOHNS' then COUNTY_NAME='ST JOHNS';
+	if COUNTY_NAME='ST. LUCIE' then COUNTY_NAME='ST LUCIE';
+	if COUNTY_NAME='STE. GENEVIEVE' then COUNTY_NAME='STE GENEVIEVE';
+
+	if AGG_LEVEL_DESC='NATIONAL' then AGG_LEVEL_DESC_code=1; else
+	if AGG_LEVEL_DESC='STATE' then AGG_LEVEL_DESC_code=2; else
+	if AGG_LEVEL_DESC='AGRICULTURAL DISTRICT' then AGG_LEVEL_DESC_code=3; else
+	if AGG_LEVEL_DESC='COUNTY' then AGG_LEVEL_DESC_code=4;
+
+	if STATE_NAME='US TOTAL' then STATE_ANSI=99;
+
+	if VALUE IN ('(NA)', 'NA', 'N/A', '(N/A)', '(S)', '(X)',
+				'(Y)', '(Z)', '(D)', 'D', '(DU)', '(O)', '(-)',
+				'(.)', '(1)') then output QS_CROPS_miss; else output QS_CROPS_0;
+	format VALUE;
+run;
+Title 'Flag 3 & 4 - Limit to specific STATISTICCAT_DESC';
+data QS_CROPS_1 QS_CROPS_1_negative QS_CROPS_1_missing;
+	length COMMODITY_GROUP $250;
+	set QS_CROPS_0;
+	where COMMODITY_DESC NOTIN ('BEDDING PLANT TOTALS','BERRY TOTALS','CITRUS TOTALS',
+							'CROP TOTALS','FIELD CROP & VEGETABLE TOTALS',
+							'FIELD CROP TOTALS','FLORICULTURE TOTALS',
+							'FOOD CROP TOTALS','FRUIT & TREE NUT TOTALS',
+							'FRUIT TOTALS','GRASSES & LEGUMES TOTALS','HORTICULTURE TOTALS',
+							'NON-CITRUS FRUIT & TREE NUTS TOTALS','NON-CITRUS TOTALS',
+							'NURSERY TOTALS','TREE NUT TOTALS','VEGETABLE TOTALS') AND
+		DOMAIN_DESC IN ('TOTAL') AND
+		REFERENCE_PERIOD_DESC IN ('MARKETING YEAR','YEAR',
+								'JAN','FEB','MAR','APR','MAY','JUN',
+								'JUL','AUG','SEP','OCT','NOV','DEC',
+								'FIRST OF DEC','FIRST OF JUN',
+								'FIRST OF MAR','FIRST OF SEP') and
+		UNIT_DESC NOTIN ('PCT', 'PCT BY COLOR', 'PCT BY GRADE',
+					'PCT BY TYPE', 'PCT OF PARITY',
+					'PCT OF PRODUCTION', 'PCT OF TOTAL STOCKS');
+
+		if STATISTICCAT_DESC IN ('PRODUCTION') AND
+			UNIT_DESC IN ('$', '$ / TON', '$, CHERRY BASIS',
+			'$, ON TREE EQUIV', '$, PHD EQUIV')
+			then STATISTICCAT_DESC = 'PRODUCTION in $';
+
+/**********************************/
+if COMMODITY_DESC IN ('RICE','RYE','WHEAT') then do;
+	COMMODITY_GROUP='FOOD GRAINS';
+	COMMODITY_GROUP_CODE=1;
+end;
+
+else if COMMODITY_DESC IN ('BARLEY','CORN','HAY','MILLET','OATS',
+						'PROSO MILLET','SORGHUM') then do;
+	COMMODITY_GROUP='FEED CROPS';
+	COMMODITY_GROUP_CODE=2;
+end;
+
+else if COMMODITY_DESC IN ('COTTON','COTTON LINT','COTTON LINT, LONG STAPLE',
+						'COTTON LINT, UPLAND','COTTONSEED') then do;
+	COMMODITY_GROUP='FIBER';
+	COMMODITY_GROUP_CODE=3;
+end;
+
+else if COMMODITY_DESC IN ('TOBACCO') then do;
+	COMMODITY_GROUP='TOBACCO';
+	COMMODITY_GROUP_CODE=4;
+end;
+
+else if COMMODITY_DESC IN ('CAMELINA','CANOLA','FLAXSEED','MISCELLANEOUS OIL CROPS',
+						'MUSTARD','MUSTARD SEED','PEANUTS','RAPESEED','SAFFLOWER',
+						'SOYBEANS','SUNFLOWER') then do ;
+	COMMODITY_GROUP='OIL CROPS';
+	COMMODITY_GROUP_CODE=5;
+end;
+
+else if COMMODITY_DESC IN ('APPLES','APRICOTS','AVOCADOS','BANANAS','BLACKBERRIES',
+						'BLACKBERRY GROUP','BOYSENBERRIES','BLUEBERRIES','CANEBERRIES',
+						'CHERRIES','CHERRIES, SWEET','CHERRIES, TART','COFFEE','CRANBERRIES',
+                      	'DATES','FIGS','GOOSEBERRIES','GRAPEFRUIT','GRAPES','GUAVAS',
+						'KIWIFRUIT','LEMONS','LIMES','LOGANBERRIES','NECTARINES','OLIVES',
+						'ORANGES','PAPAYAS','PEACHES','PEARS','PINEAPPLES','PLUMS',
+                      	'PLUMS AND PRUNES','PRUNES','RASPBERRIES','STRAWBERRIES',
+						'TANGELOS','TANGERINES') then do;
+	COMMODITY_GROUP='FRUITS AND NUTS(FRUITS)';
+	COMMODITY_GROUP_CODE=9;
+end;
+
+else do;
+	COMMODITY_GROUP = GROUP_DESC;
+	COMMODITY_GROUP_CODE=14;
+end ;
+/**********************************/
+
+	if 1900 <= year <= 1909 then Decade_code  = 1;
+	else if 1910 <= year <= 1919 then Decade_code  = 2;
+	else if 1920 <= year <= 1929 then Decade_code  = 3;
+	else if 1930 <= year <= 1939 then Decade_code  = 4;
+	else if 1940 <= year <= 1949 then Decade_code  = 5;
+	else if 1950 <= year <= 1959 then Decade_code  = 6;
+	else if 1960 <= year <= 1969 then Decade_code  = 7;
+	else if 1970 <= year <= 1979 then Decade_code  = 8;
+	else if 1980 <= year <= 1989 then Decade_code  = 9;
+	else if 1990 <= year <= 1999 then Decade_code  = 10;
+	else if 2000 <= year <= 2009 then Decade_code = 11;
+	else if 2010 <= year <= 2020 then Decade_code  = 12;
+
+	if year < 1933 then fbdum_code = 1;
+	else if 1933 <= year <= 1947 then fbdum_code = 2;
+	else if 1948 <= year <= 1953 then fbdum_code = 3;
+	else if 1954 <= year <= 1955 then fbdum_code = 4;
+	else if 1956 <= year <= 1964 then fbdum_code = 5;
+	else if 1965 <= year <= 1969 then fbdum_code = 6;
+	else if 1970 <= year <= 1972 then fbdum_code = 7;
+	else if 1973 <= year <= 1976 then fbdum_code = 8;
+	else if 1977 <= year <= 1980 then fbdum_code = 9;
+	else if 1981 <= year <= 1984 then fbdum_code = 10;
+	else if 1985 <= year <= 1989 then fbdum_code = 11;
+	else if 1990 <= year <= 1995 then fbdum_code = 12;
+	else if 1996 <= year <= 2001 then fbdum_code = 13;
+	else if 2002 <= year <= 2007 then fbdum_code = 14;
+	else if 2008 <= year <= 2013 then fbdum_code = 15;
+	else if 2014 <= year <= 2018 then fbdum_code = 16;
+	else if 2019 <= year <= 2022 then fbdum_code = 17;
+
+	VALUE1 = input(VALUE,comma30.0);
+	if VALUE1>=0 then output QS_CROPS_1; else
+	if VALUE1='.' then output QS_CROPS_1_missing; else
+	output QS_CROPS_1_negative;
+	format VALUE VALUE1;
+run;
+proc means data=QS_CROPS_1 mean noprint;
+class COMMODITY_DESC CLASS_DESC PRODN_PRACTICE_DESC UTIL_PRACTICE_DESC AGG_LEVEL_DESC STATISTICCAT_DESC;
+types () COMMODITY_DESC*CLASS_DESC*PRODN_PRACTICE_DESC*UTIL_PRACTICE_DESC*AGG_LEVEL_DESC*STATISTICCAT_DESC;
+var VALUE1;
+output out=sumstat_CROPS;
+run;
+data sumstat_CROPS_a; set sumstat_CROPS; where _STAT_='MEAN';run;
+
+proc print data=sumstat_CROPS_a noobs;
+	title 'Mean VALUE1 by commodity / category (Step1 QS_CROPS pipeline)';
+run;
+
+proc freq data=QS_CROPS_1;
+	table COMMODITY_GROUP;
+	title 'Commodity group classification counts';
+run;
+
+/*************************************************************/
+/*************************************************************/
+
+
+/* Stop timer */
+data _null_;
+  dur = datetime() - &_timer_start;
+  put 30*'-' / ' TOTAL DURATION:' dur time13.2 / 30*'-';
+run;

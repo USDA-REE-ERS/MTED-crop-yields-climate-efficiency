@@ -1,0 +1,14 @@
+{
+  "_captured_at": "2026-08-18T20:05:00Z",
+  "_captured_run_id": "r_232eeacfeb664a85afcadad8addb9d0e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: DATA COUNTY_REVENUE_5 COUNTY_REVENUE_5_998",
+    "NOTE: PROC FREQ statement used.",
+    "NOTE: PROC PRINT completed:",
+    "NOTE: Output dataset sumstat_revenue has"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_step2_county_revenue_calc",
+  "source_file": "QSDB Step2 Crops COUNTY revenue 20220312.sas",
+  "source_blob_sha": "3c21397a35068fee46296c658c2591aa2d3f0511",
+  "source_commit": "7aeaf0d9103f1f64d857e7f1ca4fc4fc02b0e266",
+  "notes": "The commodity-specific REVENUE unit-conversion formula (sorghum BU->CWT via /1.786, sunflower/canola/safflower LB->CWT via /100, cotton LB->480 LB BALES via *480, all others straight VALUE1*price) plus the surrounding PROC FREQ / PROC MEANS county-level summaries. Original builds COUNTY_REVENUE_4 through ~700 lines of sequential MERGE/PROC SORT staging across county PRODUCTION, state PRICES, and US PRICES datasets (all fed by a hardcoded OneDrive LIBNAME chain from Step1); reproducing that full merge chain needs the entire Step1+Step2 pipeline's output, so this bundle mocks COUNTY_REVENUE_4 directly with 7 rows spanning corn, sorghum, sunflower, canola, cotton, and soybeans (the same commodities the conversion branches key on) and runs the REVENUE DATA step and its neighboring PROC FREQ/PROC MEANS steps unmodified. Added PROC PRINT of the per-row REVENUE and the per-commodity mean/sum summary for visible listing output (original's PROC MEANS was noprint and the final output went to a permanent LIBNAME)."
+}
